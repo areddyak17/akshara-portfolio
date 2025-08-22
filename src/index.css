@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Soft Pastel Portfolio Design System - All colors in HSL */
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 222 15% 25%;
+    
+    /* Soft Pastel Palette */
+    --mint: 158 64% 80%;
+    --mint-light: 158 64% 90%;
+    --mint-dark: 158 64% 70%;
+    
+    --sky: 213 94% 86%;
+    --sky-light: 213 94% 92%;
+    --sky-dark: 213 94% 78%;
+    
+    --blush: 320 85% 90%;
+    --blush-light: 320 85% 95%;
+    --blush-dark: 320 85% 82%;
+    
+    --lavender: 262 83% 90%;
+    --lavender-light: 262 83% 95%;
+    --lavender-dark: 262 83% 82%;
+    
+    --butter: 45 93% 88%;
+    --butter-light: 45 93% 93%;
+    --butter-dark: 45 93% 80%;
+
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--sky-light)) 0%, hsl(var(--lavender-light)) 50%, hsl(var(--blush-light)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--background)) 0%, hsl(var(--sky-light) / 0.3) 100%);
+    --gradient-accent: linear-gradient(90deg, hsl(var(--sky)) 0%, hsl(var(--lavender)) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(var(--sky) / 0.15);
+    --shadow-card: 0 8px 32px hsl(var(--sky) / 0.2);
+    --shadow-hover: 0 12px 40px hsl(var(--lavender) / 0.3);
+    --shadow-profile: 0 0 0 4px hsl(var(--sky) / 0.4);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 15% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 15% 25%;
+
+    --primary: 213 94% 78%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 262 83% 90%;
+    --secondary-foreground: 222 15% 25%;
+
+    --muted: 213 94% 92%;
+    --muted-foreground: 222 15% 55%;
+
+    --accent: 320 85% 90%;
+    --accent-foreground: 222 15% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 94% 85%;
+    --input: 213 94% 92%;
+    --ring: 213 94% 78%;
+
+    --radius: 1.25rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Portfolio Components */
+  .portfolio-card {
+    @apply bg-card rounded-3xl p-8 transition-all duration-300;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .portfolio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .profile-image {
+    box-shadow: var(--shadow-profile);
+    @apply transition-all duration-300;
+  }
+
+  .profile-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 6px hsl(var(--sky) / 0.6);
+  }
+
+  .skill-badge {
+    @apply bg-muted text-muted-foreground px-4 py-2 rounded-full text-sm font-medium;
+    @apply transition-all duration-300 hover:scale-105;
+    background: hsl(var(--sky-light) / 0.6);
+  }
+
+  .skill-badge:hover {
+    background: hsl(var(--sky) / 0.8);
+    color: hsl(var(--foreground));
+    box-shadow: var(--shadow-soft);
+  }
+
+  .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .floating-card {
+    @apply transition-all duration-300;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-smooth);
+  }
+
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
